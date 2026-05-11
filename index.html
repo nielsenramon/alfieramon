@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alfie</title>
+    <meta name="description" content="Alfie — born June 1st, 2026." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #194c3f;
+        --ink: #edd7b7;
+        --ink-soft: rgba(237, 215, 183, 0.72);
+        --rule: rgba(237, 215, 183, 0.35);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 1.5rem;
+      }
+
+      main {
+        width: 100%;
+        max-width: 640px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        font-family: "EB Garamond", serif;
+        font-style: italic;
+        font-size: 0.95rem;
+        letter-spacing: 0.18em;
+        text-transform: lowercase;
+        color: var(--ink-soft);
+        margin: 0 0 1.75rem;
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(5rem, 18vw, 11rem);
+        line-height: 0.95;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+
+      .definition {
+        margin: 2.25rem auto 0;
+        max-width: 32rem;
+        font-size: 1.15rem;
+        line-height: 1.55;
+      }
+
+      .definition .ipa {
+        font-style: italic;
+        color: var(--ink-soft);
+        margin-right: 0.5rem;
+      }
+
+      .definition .pos {
+        font-style: italic;
+        color: var(--ink-soft);
+        margin-right: 0.5rem;
+      }
+
+      .definition .num {
+        color: var(--ink-soft);
+        margin-right: 0.4rem;
+      }
+
+      .rule {
+        width: 3rem;
+        height: 1px;
+        background: var(--rule);
+        border: 0;
+        margin: 3rem auto;
+      }
+
+      dl {
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        column-gap: 1.5rem;
+        row-gap: 0.65rem;
+        max-width: 24rem;
+        text-align: left;
+        font-size: 1.05rem;
+      }
+
+      dt {
+        font-style: italic;
+        color: var(--ink-soft);
+        font-weight: 400;
+      }
+
+      dd {
+        margin: 0;
+        color: var(--ink);
+      }
+
+      footer {
+        margin-top: 3rem;
+        font-style: italic;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 3rem 1.25rem;
+        }
+        .definition {
+          font-size: 1.05rem;
+        }
+        dl {
+          font-size: 1rem;
+          column-gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">a small announcement</p>
+
+      <h1>Alfie</h1>
+
+      <p class="definition">
+        <span class="ipa">/ˈalfi/</span><span class="pos">noun.</span>
+        <span class="num">1.</span>charmingly chaotic;
+        <em>deugeniet</em>.
+      </p>
+
+      <hr class="rule" />
+
+      <dl>
+        <dt>Parents</dt>
+        <dd>Sofie Parrein &amp; Nielsen Ramon</dd>
+
+        <dt>Weight</dt>
+        <dd>3&nbsp;kg</dd>
+
+        <dt>Lengte</dt>
+        <dd>49&nbsp;cm</dd>
+
+        <dt>Born</dt>
+        <dd>June&nbsp;1st,&nbsp;2026</dd>
+      </dl>
+
+      <footer>— with love</footer>
+    </main>
+  </body>
+</html>
