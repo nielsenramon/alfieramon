@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Alfie</title>
     <meta name="description" content="Alfie — born June 1st, 2026." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="canonical" href="https://alfieramon.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Alfie" />
+    <meta property="og:description" content="Alfie — born June 1st, 2026." />
+    <meta property="og:url" content="https://alfieramon.com/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#194c3f" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
-      rel="stylesheet"
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23194c3f%22/><text x=%2250%22 y=%2273%22 font-size=%2272%22 text-anchor=%22middle%22 fill=%22%23edd7b7%22 font-family=%22Georgia,serif%22>a</text></svg>"
     />
     <style>
       :root {
@@ -35,7 +40,7 @@
         min-height: 100vh;
         background: var(--bg);
         color: var(--ink);
-        font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+        font-family: Georgia, "Times New Roman", Times, serif;
         font-weight: 400;
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
@@ -52,47 +57,23 @@
         text-align: center;
       }
 
-      .eyebrow {
-        font-family: "EB Garamond", serif;
-        font-style: italic;
-        font-size: 0.95rem;
-        letter-spacing: 0.18em;
-        text-transform: lowercase;
-        color: var(--ink-soft);
-        margin: 0 0 1.75rem;
-      }
-
       h1 {
-        font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
         font-weight: 400;
         font-size: clamp(5rem, 18vw, 11rem);
         line-height: 0.95;
-        letter-spacing: -0.01em;
+        letter-spacing: 0.04em;
         margin: 0;
       }
 
       .definition {
-        margin: 2.25rem auto 0;
+        margin: 0.75rem auto 0;
         max-width: 32rem;
-        font-size: 1.15rem;
+        font-family:
+          system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
         line-height: 1.55;
-      }
-
-      .definition .ipa {
-        font-style: italic;
         color: var(--ink-soft);
-        margin-right: 0.5rem;
-      }
-
-      .definition .pos {
-        font-style: italic;
-        color: var(--ink-soft);
-        margin-right: 0.5rem;
-      }
-
-      .definition .num {
-        color: var(--ink-soft);
-        margin-right: 0.4rem;
       }
 
       .rule {
@@ -109,7 +90,7 @@
         grid-template-columns: max-content 1fr;
         column-gap: 1.5rem;
         row-gap: 0.65rem;
-        max-width: 24rem;
+        max-width: 20rem;
         text-align: left;
         font-size: 1.05rem;
       }
@@ -125,14 +106,6 @@
         color: var(--ink);
       }
 
-      footer {
-        margin-top: 3rem;
-        font-style: italic;
-        color: var(--ink-soft);
-        font-size: 0.95rem;
-        letter-spacing: 0.04em;
-      }
-
       @media (max-width: 480px) {
         body {
           padding: 3rem 1.25rem;
@@ -141,22 +114,26 @@
           font-size: 1.05rem;
         }
         dl {
+          grid-template-columns: 1fr;
+          row-gap: 0.15rem;
           font-size: 1rem;
-          column-gap: 1rem;
+          text-align: center;
+        }
+        dt {
+          margin-top: 1rem;
+        }
+        dt:first-of-type {
+          margin-top: 0;
         }
       }
     </style>
   </head>
   <body>
     <main>
-      <p class="eyebrow">a small announcement</p>
-
-      <h1>Alfie</h1>
+      <h1>alfie</h1>
 
       <p class="definition">
-        <span class="ipa">/ˈalfi/</span><span class="pos">noun.</span>
-        <span class="num">1.</span>charmingly chaotic;
-        <em>deugeniet</em>.
+        <em>/ charmingly chaotic; deugeniet /</em>
       </p>
 
       <hr class="rule" />
@@ -168,14 +145,13 @@
         <dt>Weight</dt>
         <dd>3&nbsp;kg</dd>
 
-        <dt>Lengte</dt>
+        <dt>Length</dt>
         <dd>49&nbsp;cm</dd>
 
         <dt>Born</dt>
         <dd>June&nbsp;1st,&nbsp;2026</dd>
       </dl>
 
-      <footer>— with love</footer>
     </main>
   </body>
 </html>
