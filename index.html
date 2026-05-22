@@ -62,18 +62,45 @@
         margin: 0;
       }
 
-      .portrait {
-        position: relative;
-        margin: 4rem auto 0;
-        width: clamp(220px, 58vw, 300px);
-        aspect-ratio: 3 / 4;
+      .definition {
+        margin: 0.75rem auto 0;
+        max-width: 32rem;
+        font-family:
+          system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+        line-height: 1.55;
+        color: var(--ink-soft);
       }
 
-      .portrait a {
+      .rule {
+        width: 3rem;
+        height: 1px;
+        background: var(--rule);
+        border: 0;
+        margin: 3rem auto;
+      }
+
+      .facts {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.75rem;
+        margin: 0 auto;
+        max-width: 28rem;
+      }
+
+      .portrait {
+        position: relative;
+        flex: 0 0 auto;
         display: block;
-        width: 100%;
-        height: 100%;
+        width: clamp(96px, 26vw, 132px);
+        aspect-ratio: 3 / 4;
+        border-radius: 32px;
+        overflow: hidden;
         outline: none;
+        cursor: zoom-in;
+        -webkit-tap-highlight-color: transparent;
       }
 
       .portrait img {
@@ -94,49 +121,84 @@
       }
 
       .portrait:hover::after,
-      .portrait:focus-within::after {
+      .portrait:focus-visible::after {
         opacity: 0.1;
       }
 
-      .definition {
-        margin: 0.75rem auto 0;
-        max-width: 32rem;
-        font-family:
-          system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-        font-size: 0.95rem;
-        letter-spacing: 0.06em;
-        line-height: 1.55;
-        color: var(--ink-soft);
-      }
-
-      .rule {
-        width: 3rem;
-        height: 1px;
-        background: var(--rule);
-        border: 0;
-        margin: 3rem auto;
+      .portrait:focus-visible {
+        box-shadow: 0 0 0 2px var(--ink-soft);
       }
 
       dl {
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: max-content 1fr;
-        column-gap: 1.5rem;
-        row-gap: 0.65rem;
-        max-width: 20rem;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
         text-align: left;
-        font-size: 1.05rem;
+        font-size: 1rem;
+        min-width: 0;
       }
 
       dt {
         font-style: italic;
         color: var(--ink-soft);
         font-weight: 400;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.1rem;
       }
 
       dd {
         margin: 0;
         color: var(--ink);
+        line-height: 1.3;
+      }
+
+      .lightbox {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        margin: auto;
+        max-width: none;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .lightbox::backdrop {
+        background: rgba(15, 46, 38, 0.92);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .lightbox img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 92vw;
+        max-height: 92vh;
+        border-radius: 12px;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: -2.25rem;
+        right: 0;
+        background: transparent;
+        border: 0;
+        color: var(--ink);
+        font: inherit;
+        font-size: 1.5rem;
+        line-height: 1;
+        padding: 0.25rem 0.5rem;
+        cursor: pointer;
+        opacity: 0.8;
+        transition: opacity 200ms ease;
+      }
+
+      .lightbox-close:hover,
+      .lightbox-close:focus-visible {
+        opacity: 1;
+        outline: none;
       }
 
       @media (max-width: 480px) {
@@ -146,17 +208,12 @@
         .definition {
           font-size: 1.05rem;
         }
+        .facts {
+          gap: 1.25rem;
+        }
         dl {
-          grid-template-columns: 1fr;
-          row-gap: 0.15rem;
-          font-size: 1rem;
-          text-align: center;
-        }
-        dt {
-          margin-top: 1rem;
-        }
-        dt:first-of-type {
-          margin-top: 0;
+          gap: 0.65rem;
+          font-size: 0.95rem;
         }
       }
     </style>
@@ -171,32 +228,22 @@
 
       <hr class="rule" />
 
-      <dl>
-        <dt>Parents</dt>
-        <dd>Sofie Parrein &amp; Nielsen Ramon</dd>
-
-        <dt>Weight</dt>
-        <dd>3.35&nbsp;kg</dd>
-
-        <dt>Length</dt>
-        <dd>50.5&nbsp;cm</dd>
-
-        <dt>Born</dt>
-        <dd>May&nbsp;22nd,&nbsp;2026</dd>
-      </dl>
-
-      <figure class="portrait">
-        <a href="alfie-full.jpg" aria-label="View full-size photo of Alfie">
+      <div class="facts">
+        <a
+          class="portrait"
+          href="alfie-full.jpg"
+          aria-label="View full-size photo of Alfie"
+        >
           <picture>
             <source
               type="image/webp"
               srcset="alfie-sm.webp 600w, alfie.webp 1200w"
-              sizes="(max-width: 480px) 80vw, 300px"
+              sizes="132px"
             />
             <img
               src="alfie.jpg"
               srcset="alfie-sm.jpg 600w, alfie.jpg 1200w"
-              sizes="(max-width: 480px) 80vw, 300px"
+              sizes="132px"
               width="1200"
               height="1600"
               alt="Alfie, a newborn swaddled in a green muslin, resting on his parent's chest."
@@ -205,7 +252,61 @@
             />
           </picture>
         </a>
-      </figure>
+
+        <dl>
+          <div>
+            <dt>Parents</dt>
+            <dd>Sofie Parrein &amp; Nielsen Ramon</dd>
+          </div>
+          <div>
+            <dt>Weight</dt>
+            <dd>3.35&nbsp;kg</dd>
+          </div>
+          <div>
+            <dt>Length</dt>
+            <dd>50.5&nbsp;cm</dd>
+          </div>
+          <div>
+            <dt>Born</dt>
+            <dd>May&nbsp;22nd,&nbsp;2026</dd>
+          </div>
+        </dl>
+      </div>
     </main>
+
+    <dialog class="lightbox" aria-label="Full-size photo of Alfie">
+      <button type="button" class="lightbox-close" aria-label="Close">×</button>
+      <img
+        data-src="alfie-full.jpg"
+        width="2400"
+        height="3200"
+        alt="Alfie, a newborn swaddled in a green muslin, resting on his parent's chest."
+      />
+    </dialog>
+
+    <script>
+      (function () {
+        var dialog = document.querySelector(".lightbox");
+        var trigger = document.querySelector(".portrait");
+        var fullImg = dialog.querySelector("img");
+        var closeBtn = dialog.querySelector(".lightbox-close");
+
+        if (!dialog.showModal) return; // graceful fallback: link still works
+
+        trigger.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (!fullImg.src) fullImg.src = fullImg.dataset.src;
+          dialog.showModal();
+        });
+
+        closeBtn.addEventListener("click", function () {
+          dialog.close();
+        });
+
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) dialog.close();
+        });
+      })();
+    </script>
   </body>
 </html>
