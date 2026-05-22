@@ -13,7 +13,6 @@
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#194c3f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="image" href="alfie.webp" type="image/webp" imagesrcset="alfie-sm.webp 600w, alfie.webp 1200w" imagesizes="(max-width: 480px) 80vw, 300px" fetchpriority="high" />
     <style>
       :root {
         --bg: #194c3f;
@@ -64,9 +63,17 @@
       }
 
       .portrait {
-        margin: 2rem auto 0;
+        position: relative;
+        margin: 4rem auto 0;
         width: clamp(220px, 58vw, 300px);
         aspect-ratio: 3 / 4;
+      }
+
+      .portrait a {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
       }
 
       .portrait img {
@@ -74,6 +81,21 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+
+      .portrait::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--bg);
+        opacity: 0.28;
+        pointer-events: none;
+        transition: opacity 320ms ease;
+      }
+
+      .portrait:hover::after,
+      .portrait:focus-within::after {
+        opacity: 0.1;
       }
 
       .definition {
@@ -143,26 +165,6 @@
     <main>
       <h1>alfie</h1>
 
-      <figure class="portrait">
-        <picture>
-          <source
-            type="image/webp"
-            srcset="alfie-sm.webp 600w, alfie.webp 1200w"
-            sizes="(max-width: 480px) 80vw, 300px"
-          />
-          <img
-            src="alfie.jpg"
-            srcset="alfie-sm.jpg 600w, alfie.jpg 1200w"
-            sizes="(max-width: 480px) 80vw, 300px"
-            width="1200"
-            height="1600"
-            alt="Alfie, a newborn swaddled in a green muslin, resting on his parent's chest."
-            decoding="async"
-            fetchpriority="high"
-          />
-        </picture>
-      </figure>
-
       <p class="definition">
         <em>/ charmingly chaotic; deugeniet /</em>
       </p>
@@ -183,6 +185,27 @@
         <dd>May&nbsp;22nd,&nbsp;2026</dd>
       </dl>
 
+      <figure class="portrait">
+        <a href="alfie-full.jpg" aria-label="View full-size photo of Alfie">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="alfie-sm.webp 600w, alfie.webp 1200w"
+              sizes="(max-width: 480px) 80vw, 300px"
+            />
+            <img
+              src="alfie.jpg"
+              srcset="alfie-sm.jpg 600w, alfie.jpg 1200w"
+              sizes="(max-width: 480px) 80vw, 300px"
+              width="1200"
+              height="1600"
+              alt="Alfie, a newborn swaddled in a green muslin, resting on his parent's chest."
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </a>
+      </figure>
     </main>
   </body>
 </html>
